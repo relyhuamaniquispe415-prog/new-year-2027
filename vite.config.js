@@ -49,10 +49,10 @@ function publicAssetsWatchPlugin() {
   };
 }
 
-// El nombre del repositorio de GitHub Pages debe ser `ano-nuevo-2027`.
+// El nombre del repositorio de GitHub Pages debe ser `new-year-2027`.
 // Si lo cambias, actualiza también esta base (con las dos barras).
 export default defineConfig({
-  base: '/ano-nuevo-2027/',
+  base: '/new-year-2027/',
   plugins: [react(), publicAssetsWatchPlugin()],
   build: {
     target: 'es2020',

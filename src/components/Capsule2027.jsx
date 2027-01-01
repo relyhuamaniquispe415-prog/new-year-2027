@@ -8,7 +8,7 @@ import { motionTokens, springs } from '../lib/motion.js';
 import { Dialog } from './Dialog.jsx';
 import { Icon } from './Icons.jsx';
 
-const STORAGE_KEY = 'ano-nuevo-2027:capsula:v1';
+const STORAGE_KEY = 'new-year-2027:capsula:v1';
 const MAX_NAME_LENGTH = 32;
 const MAX_WISH_LENGTH = 240;
 const MIN_WISH_LENGTH = 3;
@@ -130,7 +130,7 @@ async function copyToClipboard(text) {
 /**
  * Cápsula de deseos local.
  *
- * - Persiste en localStorage (clave ano-nuevo-2027:capsula:v1).
+ * - Persiste en localStorage (clave new-year-2027:capsula:v1).
  * - Permite crear, editar y borrar con confirmación accesible.
  * - «Copiar para WhatsApp» usa navigator.clipboard y dos niveles de fallback.
  * - Los datos nunca salen del dispositivo.

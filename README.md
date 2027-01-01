@@ -1,5 +1,7 @@
 # Noche de Deseos 2027
 
+**Sitio publicado:** [https://relyhuamaniquispe415-prog.github.io/new-year-2027/](https://relyhuamaniquispe415-prog.github.io/new-year-2027/)
+
 Una experiencia web estática para recibir el Año Nuevo en familia y con amigos. Portada fotográfica, cuenta atrás real, dedicatorias arrastrables, fuegos artificiales en Canvas, una cápsula de deseos que vive en el navegador y un despliegue gratuito en GitHub Pages.
 
 ![Vista previa de Noche de Deseos 2027](public/og-image.png)
@@ -33,7 +35,7 @@ npm install
 npm run dev
 ```
 
-Abre exactamente **http://localhost:5173/ano-nuevo-2027/**. La ruta `/ano-nuevo-2027/` es necesaria porque Vite usa la misma base que GitHub Pages; si el puerto 5173 está ocupado, Vite mostrará el puerto alternativo en la terminal.
+Abre exactamente **http://localhost:5173/new-year-2027/**. La ruta `/new-year-2027/` es necesaria porque Vite usa la misma base que GitHub Pages; si el puerto 5173 está ocupado, Vite mostrará el puerto alternativo en la terminal.
 
 Para comprobar la compilación de producción:
 
@@ -42,7 +44,7 @@ npm run build
 npm run preview
 ```
 
-La vista previa queda en **http://localhost:4173/ano-nuevo-2027/** y sirve exactamente el contenido de `dist/`.
+La vista previa queda en **http://localhost:4173/new-year-2027/** y sirve exactamente el contenido de `dist/`.
 
 Verificación rápida completa:
 
@@ -101,7 +103,7 @@ El proyecto incluye `public/audio/musica-2027.mp3` (33 min 17 s, 120 kbps). Para
 
 `public/og-image.png` es una tarjeta de 1200 × 630 px. Puedes reemplazarla por otra del mismo tamaño. La plantilla editable con la que se generó está en `scripts/og-card.html`.
 
-Las etiquetas Open Graph están en `index.html`. GitHub Pages sirve el sitio en un subdirectorio y no conocemos tu usuario antes de publicar, así que `og:image` se resuelve con `%BASE_URL%og-image.png` → `/ano-nuevo-2027/og-image.png`. La mayoría de clientes modernos resuelven esa ruta contra la URL de la página; si un cliente antiguo exige una URL absoluta, edita las etiquetas `og:image` y `twitter:image` de `index.html` con tu URL final de GitHub Pages.
+Las etiquetas Open Graph están en `index.html`. GitHub Pages sirve el sitio en un subdirectorio y no conocemos tu usuario antes de publicar, así que `og:image` se resuelve con `%BASE_URL%og-image.png` → `/new-year-2027/og-image.png`. La mayoría de clientes modernos resuelven esa ruta contra la URL de la página; si un cliente antiguo exige una URL absoluta, edita las etiquetas `og:image` y `twitter:image` de `index.html` con tu URL final de GitHub Pages.
 
 ### 5. Textos, colores y marca
 
@@ -113,7 +115,7 @@ Las etiquetas Open Graph están en `index.html`. GitHub Pages sirve el sitio en 
 
 ## Subir a GitHub
 
-El repositorio debe llamarse **`ano-nuevo-2027`** para que coincida con `base: '/ano-nuevo-2027/'` de `vite.config.js`. Si prefieres otro nombre, cambia esa base por `/<tu-repo>/` antes de compilar; las rutas de `public/` se construyen con `import.meta.env.BASE_URL`.
+El repositorio debe llamarse **`new-year-2027`** para que coincida con `base: '/new-year-2027/'` de `vite.config.js`. Si prefieres otro nombre, cambia esa base por `/<tu-repo>/` antes de compilar; las rutas de `public/` se construyen con `import.meta.env.BASE_URL`.
 
 ### Opción A · GitHub CLI
 
@@ -125,14 +127,14 @@ git add .
 git commit -m "feat: publicar Noche de Deseos 2027"
 git branch -M main
 gh auth status
-gh repo create ano-nuevo-2027 --public --source=. --remote=origin
+gh repo create new-year-2027 --public --source=. --remote=origin
 ```
 
 Ese último comando crea el repositorio y configura `origin`, pero **no sube commits** (no lleva `--push`). Antes de publicar, activa Pages con los tres clics de la sección siguiente y después ejecuta `git push -u origin main`.
 
 ### Opción B · Crear el repositorio en github.com
 
-1. En GitHub, crea un repositorio público llamado `ano-nuevo-2027` **sin** README, `.gitignore` ni licencia iniciales.
+1. En GitHub, crea un repositorio público llamado `new-year-2027` **sin** README, `.gitignore` ni licencia iniciales.
 2. Desde la carpeta del proyecto, prepara el commit y el remoto (todavía sin `git push`):
 
 ```bash
@@ -140,10 +142,10 @@ git init
 git add .
 git commit -m "feat: publicar Noche de Deseos 2027"
 git branch -M main
-git remote add origin https://github.com/TU-USUARIO/ano-nuevo-2027.git
+git remote add origin https://github.com/relyhuamaniquispe415-prog/new-year-2027.git
 ```
 
-Sustituye `TU-USUARIO` por tu nombre de usuario real de GitHub.
+Sustituye `relyhuamaniquispe415-prog` por tu nombre de usuario real de GitHub.
 
 ## Activar GitHub Pages (3 clics)
 
@@ -159,7 +161,7 @@ Ahora sí, publica tu rama principal:
 git push -u origin main
 ```
 
-Ese push dispara el workflow. En cuanto termine en verde, la web estará online en `https://TU-USUARIO.github.io/ano-nuevo-2027/`.
+Ese push dispara el workflow. En cuanto termine en verde, la web estará online en `https://relyhuamaniquispe415-prog.github.io/new-year-2027/`.
 
 Si ya habías hecho `git push` antes de activar Pages y el trabajo de deploy falló, activa Pages con esos mismos clics y ve a **Actions → Deploy static site to GitHub Pages → Run workflow** para relanzarlo.
 
@@ -173,7 +175,7 @@ El workflow `.github/workflows/deploy.yml` se encarga del resto:
 Cuando el trabajo **Deploy to GitHub Pages** termine en verde, tu web estará en:
 
 ```text
-https://TU-USUARIO.github.io/ano-nuevo-2027/
+https://relyhuamaniquispe415-prog.github.io/new-year-2027/
 ```
 
 La URL exacta aparece en la salida del job y en **Settings → Pages**.
@@ -181,7 +183,7 @@ La URL exacta aparece en la salida del job y en **Settings → Pages**.
 ## Estructura del proyecto
 
 ```text
-ano-nuevo-2027/
+new-year-2027/
 ├── .github/workflows/deploy.yml
 ├── index.html
 ├── package.json
@@ -242,7 +244,7 @@ El sitio incluye la pista `public/audio/musica-2027.mp3`; puedes cambiarla por o
 - **Capas de los fuegos**: el lienzo es `position: fixed`, `pointer-events: none`, `z-index: 30` y `mix-blend-mode: screen`. `.site__content` no crea contexto de apilamiento, de modo que los fuegos quedan sobre las tarjetas pero por debajo de cabecera (50), toasts (80), modales (100) y enlace de salto (200).
 - **Música, autoplay y beats**: el MP3 se reproduce mediante un único `HTMLAudioElement` enrutado por `MediaElementAudioSourceNode → AnalyserNode → GainNode → destino`; no se decodifica en memoria, así que una pista de 33 minutos no consume cientos de MB de RAM. El detector compara el flujo de energía de ≈ 40–360 Hz con una línea base adaptativa, exige un aumento claro y aplica un enfriamiento de 330 ms. `SoundToggle` emite el beat por `beatBus.js` y `FireworksCanvas` lo convierte en una explosión; `App` no se vuelve a renderizar por cada golpe. Con `prefers-reduced-motion` no se inicia ni el detector ni el lienzo.
 - **Movimiento reducido**: `MotionConfig reducedMotion="user"` desactiva transformaciones; el arrastre y el confeti se desactivan en `WishCardStack`; el canvas no se inicia; los bucles CSS se detienen. La cuenta atrás, los botones, los formularios y los modales siguen siendo completamente usables.
-- **Persistencia local**: los deseos se guardan bajo la clave `ano-nuevo-2027:capsula:v1` en `localStorage`. Si el navegador bloquea el almacenamiento, el deseo permanece en pantalla durante la sesión y se avisa con un toast; no se pierde la interactividad.
+- **Persistencia local**: los deseos se guardan bajo la clave `new-year-2027:capsula:v1` en `localStorage`. Si el navegador bloquea el almacenamiento, el deseo permanece en pantalla durante la sesión y se avisa con un toast; no se pierde la interactividad.
 - **Portapapeles**: se usa `navigator.clipboard.writeText()` en contextos seguros (HTTPS o localhost); si falla, se intenta `document.execCommand('copy')`; si también falla, aparece un textarea con el texto ya seleccionable para copiarlo a mano.
 - **Privacidad**: no hay backend, analítica, cookies, fuentes remotas ni peticiones a terceros. Todo lo necesario se sirve desde el mismo GitHub Pages.
 
@@ -250,8 +252,8 @@ El sitio incluye la pista `public/audio/musica-2027.mp3`; puedes cambiarla por o
 
 | Síntoma | Causa probable | Solución |
 | --- | --- | --- |
-| La página carga en blanco en local | Abriste `http://localhost:5173/` sin la base. | Usa `http://localhost:5173/ano-nuevo-2027/`. |
-| GitHub Pages muestra 404 en los assets | El repositorio no se llama `ano-nuevo-2027` o Pages sigue configurado con «Deploy from a branch». | Ajusta `base` en `vite.config.js` y elige **GitHub Actions** como Source en Settings → Pages. |
+| La página carga en blanco en local | Abriste `http://localhost:5173/` sin la base. | Usa `http://localhost:5173/new-year-2027/`. |
+| GitHub Pages muestra 404 en los assets | El repositorio no se llama `new-year-2027` o Pages sigue configurado con «Deploy from a branch». | Ajusta `base` en `vite.config.js` y elige **GitHub Actions** como Source en Settings → Pages. |
 | Mis fotos nuevas no aparecen en desarrollo | El manifiesto se generó antes de añadirlas. | Reinicia `npm run dev` o ejecuta `npm run assets:sync` y recarga. |
 | No se oye la música | El navegador bloqueó el autoplay o la pista no carga. | Toca en cualquier lugar o pulsa el aviso **Activa la música**. Si no hay archivo, entra la campana sintetizada; si existe pero está dañado, sustitúyelo por un MP3 válido. |
 | «Copiar para WhatsApp» no copia | El navegador bloquea el portapapeles. | La app probará el método clásico y, si ambos fallan, mostrará el texto para copiarlo a mano. |
