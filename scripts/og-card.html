@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Noche de Deseos 2027 · tarjeta Open Graph</title>
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 100 900;
+        src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2-variations');
+      }
+
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 100 900;
+        src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2') format('woff2-variations');
+      }
+
+      @font-face {
+        font-family: 'Manrope';
+        font-style: normal;
+        font-weight: 200 800;
+        src: url('../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2-variations');
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background:
+          radial-gradient(52% 70% at 85% 16%, rgba(53, 165, 176, 0.3), transparent 68%),
+          radial-gradient(47% 65% at 65% 110%, rgba(255, 137, 125, 0.18), transparent 68%),
+          radial-gradient(40% 50% at 100% 95%, rgba(255, 209, 102, 0.13), transparent 70%),
+          linear-gradient(135deg, #071122 0%, #050a17 48%, #040811 100%);
+        color: #fff8e8;
+        font-family: 'Manrope', 'Segoe UI', sans-serif;
+      }
+
+      .stars {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle, rgba(255, 248, 232, 0.8) 0 1.5px, transparent 2px),
+          radial-gradient(circle, rgba(99, 230, 213, 0.65) 0 1.5px, transparent 2px),
+          radial-gradient(circle, rgba(255, 209, 102, 0.7) 0 1.5px, transparent 2px);
+        background-position: 24px 28px, 150px 100px, 70px 200px;
+        background-size: 250px 236px, 380px 320px, 470px 410px;
+        opacity: 0.48;
+        -webkit-mask-image: linear-gradient(110deg, #000 0%, rgba(0, 0, 0, 0.6) 55%, transparent 95%);
+        mask-image: linear-gradient(110deg, #000 0%, rgba(0, 0, 0, 0.6) 55%, transparent 95%);
+      }
+
+      .orbit {
+        position: absolute;
+        top: -210px;
+        right: -150px;
+        width: 690px;
+        height: 690px;
+        border: 1px solid rgba(255, 209, 102, 0.22);
+        border-radius: 50%;
+      }
+
+      .orbit::before {
+        position: absolute;
+        inset: 11%;
+        border: 1px dashed rgba(255, 248, 232, 0.16);
+        border-radius: 50%;
+        content: '';
+      }
+
+      .orbit::after {
+        position: absolute;
+        inset: 23%;
+        border: 1px solid rgba(99, 230, 213, 0.16);
+        border-radius: 50%;
+        content: '';
+      }
+
+      .frame {
+        position: absolute;
+        inset: 22px;
+        z-index: 1;
+        border: 1px solid rgba(255, 248, 232, 0.14);
+        border-radius: 30px;
+        pointer-events: none;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        padding: 56px 64px 46px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 31px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+      }
+
+      .brand__mark {
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        border: 1px solid rgba(255, 209, 102, 0.6);
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.28), rgba(255, 209, 102, 0.03) 64%);
+        color: #ffd166;
+        font-size: 23px;
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      .brand em {
+        color: #ffd166;
+        font-weight: 400;
+      }
+
+      .date {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 19px;
+        border: 1px solid rgba(255, 209, 102, 0.36);
+        border-radius: 999px;
+        background: rgba(255, 209, 102, 0.065);
+        color: #fff1bd;
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .date::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #63e6d5;
+        box-shadow: 0 0 16px rgba(99, 230, 213, 0.9);
+        content: '';
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 258px;
+        align-items: center;
+        gap: 42px;
+      }
+
+      h1 {
+        margin: 0;
+        color: #fff8e8;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 102px;
+        font-weight: 480;
+        line-height: 0.89;
+        letter-spacing: -0.055em;
+      }
+
+      h1 span {
+        display: block;
+        white-space: nowrap;
+      }
+
+      h1 em {
+        color: #ffd166;
+        font-style: italic;
+        font-weight: 410;
+      }
+
+      .lead {
+        max-width: 510px;
+        margin: 21px 0 0;
+        color: #c8d1e2;
+        font-size: 19px;
+        line-height: 1.62;
+      }
+
+      .badge {
+        position: relative;
+        display: grid;
+        place-items: center;
+        justify-self: end;
+        width: 236px;
+        height: 236px;
+        border: 1px solid rgba(255, 209, 102, 0.36);
+        border-radius: 50%;
+        background: radial-gradient(circle at 38% 30%, rgba(255, 209, 102, 0.2), rgba(11, 24, 44, 0.4) 58%, transparent 75%);
+        box-shadow: 0 0 80px rgba(255, 209, 102, 0.1);
+      }
+
+      .badge::before {
+        position: absolute;
+        inset: 14px;
+        border: 1px dashed rgba(255, 248, 232, 0.17);
+        border-radius: 50%;
+        content: '';
+      }
+
+      .badge::after {
+        position: absolute;
+        top: 18px;
+        right: 31px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #63e6d5;
+        box-shadow: 0 0 22px rgba(99, 230, 213, 0.95);
+        content: '';
+      }
+
+      .badge__year {
+        color: #ffd166;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 128px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.075em;
+        transform: translateX(-4px);
+      }
+
+      .badge__spark {
+        position: absolute;
+        right: 20px;
+        bottom: 32px;
+        color: #ff897d;
+        font-size: 30px;
+      }
+
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 17px;
+        border-top: 1px solid rgba(255, 248, 232, 0.13);
+        color: #aeb9ce;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.035em;
+      }
+
+      .bottom__tags {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff1bd;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .bottom__dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ffd166;
+      }
+    </style>
+    <style>
+      body {
+        background: #05080e url('../public/photos/portada-2027.webp') center 46% / cover no-repeat;
+      }
+
+      body::before {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(5, 8, 14, 0.97) 0%, rgba(5, 8, 14, 0.9) 36%, rgba(5, 8, 14, 0.4) 100%),
+          linear-gradient(0deg, #05080e 0%, transparent 34%);
+        content: '';
+      }
+
+      .stars,
+      .orbit {
+        display: none;
+      }
+
+      .frame {
+        border-color: rgba(247, 242, 232, 0.2);
+      }
+
+      h1 {
+        font-family: 'Manrope', 'Segoe UI', sans-serif;
+        font-size: 90px;
+        font-weight: 600;
+        line-height: 1.01;
+        letter-spacing: -0.05em;
+      }
+
+      h1 span {
+        display: block;
+        white-space: nowrap;
+      }
+
+      h1 em {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: -0.02em;
+      }
+
+      .badge {
+        width: 228px;
+        height: 228px;
+        border-color: rgba(228, 193, 136, 0.38);
+        background: rgba(6, 11, 18, 0.52);
+        box-shadow: none;
+      }
+
+      .badge::before {
+        border: 0;
+      }
+
+      .badge__note {
+        position: absolute;
+        top: 45px;
+        width: 100%;
+        color: #f2e5ca;
+        font-family: 'Manrope', 'Segoe UI', sans-serif;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .badge__year {
+        margin-top: 25px;
+        font-size: 112px;
+        transform: none;
+      }
+
+      .badge__spark {
+        right: 48px;
+        bottom: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orbit"></div>
+    <div class="stars"></div>
+    <div class="frame"></div>
+    <main class="content">
+      <header class="top">
+        <div class="brand">
+          <span class="brand__mark">27</span>
+          <span>Noche de <em>Deseos</em></span>
+        </div>
+        <div class="date">31 · 12 · 2026 → 01 · 01 · 2027</div>
+      </header>
+      <section class="hero">
+        <div>
+          <h1>
+            <span>Gracias por</span>
+            <span>ser parte de</span>
+            <span>este <em>camino.</em></span>
+          </h1>
+          <p class="lead">
+            Que el 2027 venga cargado de energía renovada, encuentros y grandes
+            momentos juntos. Esta noche lo celebramos en buena compañía.
+          </p>
+        </div>
+        <div class="badge" aria-hidden="true">
+          <span class="badge__note">Feliz Año Nuevo</span>
+          <span class="badge__year">2027</span>
+          <span class="badge__spark">✦</span>
+        </div>
+      </section>
+      <footer class="bottom">
+        <span>Gracias por acompañarnos y ser parte de este camino.</span>
+        <span class="bottom__tags">
+          <span>Cuenta atrás</span>
+          <span class="bottom__dot"></span>
+          <span>Dedicatorias</span>
+          <span class="bottom__dot"></span>
+          <span>Cápsula</span>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>

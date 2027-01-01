@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Noche de Deseos 2027 · movimiento
+   Las animaciones con gesto, spring y AnimatePresence viven en motion/react.
+   Aquí están los bucles ambientales de CSS y su desactivación accesible.
+   Todas las animaciones son transform/opacity o sombras; ninguna toca layout.
+   ========================================================================== */
+
+@keyframes sound-bar {
+  0% {
+    transform: scaleY(0.32);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(99, 230, 213, 0.5);
+    opacity: 1;
+  }
+  65% {
+    box-shadow: 0 0 0 0.45rem rgba(99, 230, 213, 0);
+    opacity: 0.86;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 230, 213, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.28rem);
+  }
+}
+
+@keyframes ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes soft-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.countdown__status {
+  animation: soft-breathe 4.6s ease-in-out infinite;
+}
+
+/*
+ * Reduced motion:
+ * - Detiene los bucles CSS decorativos (ecualizador, ticker, punto pulsante,
+ *   indicador de scroll y respiración del estado).
+ * - Convierte cualquier transición restante en un cambio prácticamente
+ *   instantáneo para que los estados sigan siendo claros sin movimiento.
+ * - motion/react recibe además MotionConfig reducedMotion="user"; los
+ *   componentes desactivan el arrastre, el confeti y el canvas por su cuenta.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .ticker__track,
+  .scroll-cue__icon,
+  .pulse-dot,
+  .countdown__status,
+  .sound-bars i {
+    animation: none !important;
+  }
+
+  .sound-bars i {
+    transform: none !important;
+  }
+
+  .hero__orbit-dot,
+  .countdown::after,
+  .dialog-emblem,
+  .wish-vault__empty-icon,
+  .wish-stack__arrow--next,
+  .button--gold {
+    animation: none !important;
+  }
+}

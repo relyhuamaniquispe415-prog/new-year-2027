@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500" role="img" aria-labelledby="title desc">
+  <title id="title">La mesa donde siempre cabe uno más</title>
+  <desc id="desc">Ilustración nocturna de cuatro personas de espaldas que levantan sus copas frente a una luna dorada.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07101f"/>
+      <stop offset=".52" stop-color="#0d2038"/>
+      <stop offset="1" stop-color="#182c45"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".38" cy=".3" r=".82">
+      <stop offset="0" stop-color="#fff3c8"/>
+      <stop offset=".55" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#eea53b"/>
+    </radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd166" stop-opacity=".5"/>
+      <stop offset=".6" stop-color="#ffb85c" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ff9b91"/>
+      <stop offset="1" stop-color="#d85f5c"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#83ebe1"/>
+      <stop offset="1" stop-color="#2fa9a6"/>
+    </linearGradient>
+    <linearGradient id="goldFabric" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#f4cc70"/>
+      <stop offset="1" stop-color="#c28a2d"/>
+    </linearGradient>
+    <linearGradient id="skyBlue" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#9bbfe8"/>
+      <stop offset="1" stop-color="#4f79ad"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20405e"/>
+      <stop offset="1" stop-color="#0a1a2e"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050b16" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050b16" stop-opacity=".62"/>
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="blurSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#020712" flood-opacity=".45"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="coupe">
+      <path d="M-37 0H37C32 27 15 41 0 44-15 41-32 27-37 0Z" fill="#fff8e8" fill-opacity=".2" stroke="#fff8e8" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M0 44V91M-27 93H27" fill="none" stroke="#fff8e8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-23 8C-18 22-9 30 0 32" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <g fill="#fff8e8">
+      <circle cx="118" cy="186" r="4"/>
+      <circle cx="236" cy="108" r="3" opacity=".7"/>
+      <circle cx="350" cy="204" r="3" opacity=".55"/>
+      <circle cx="488" cy="86" r="2.5" opacity=".65"/>
+      <circle cx="708" cy="120" r="3.5"/>
+      <circle cx="958" cy="86" r="2.5" opacity=".65"/>
+      <circle cx="1062" cy="196" r="4" opacity=".8"/>
+      <circle cx="1124" cy="330" r="2.5" opacity=".6"/>
+      <circle cx="72" cy="392" r="3"/>
+      <circle cx="190" cy="470" r="2.5" opacity=".55"/>
+      <circle cx="1040" cy="480" r="3" opacity=".7"/>
+      <circle cx="1140" cy="602" r="2.5" opacity=".5"/>
+      <circle cx="60" cy="690" r="2.5" opacity=".5"/>
+      <circle cx="1006" cy="700" r="2.5" opacity=".55"/>
+    </g>
+  </defs>
+
+  <!-- Cielo y halo lunar -->
+  <rect width="1200" height="1500" fill="url(#sky)"/>
+  <ellipse cx="600" cy="460" rx="560" ry="500" fill="url(#glow)"/>
+  <circle cx="600" cy="440" r="336" fill="none" stroke="#ffd166" stroke-opacity=".2" stroke-width="2" stroke-dasharray="4 17"/>
+  <circle cx="600" cy="440" r="434" fill="none" stroke="#63e6d5" stroke-opacity=".13" stroke-width="2"/>
+
+  <!-- Luna -->
+  <circle cx="600" cy="440" r="278" fill="url(#moon)"/>
+  <g fill="#b97b2e" opacity=".2">
+    <circle cx="530" cy="342" r="46"/>
+    <circle cx="690" cy="378" r="68"/>
+    <circle cx="570" cy="530" r="34"/>
+    <circle cx="720" cy="512" r="24"/>
+    <circle cx="470" cy="454" r="19"/>
+    <circle cx="628" cy="266" r="17"/>
+  </g>
+  <circle cx="600" cy="440" r="277" fill="none" stroke="#fff5d6" stroke-opacity=".3" stroke-width="2"/>
+
+  <!-- Destellos -->
+  <g fill="#ffd166">
+    <path d="M158 288c2.4 16.3 8.7 22.6 25 25-16.3 2.4-22.6 8.7-25 25-2.4-16.3-8.7-22.6-25-25 16.3-2.4 22.6-8.7 25-25Z"/>
+    <path d="M987 252c1.8 12.2 6.5 16.9 18.7 18.7-12.2 1.8-16.9 6.5-18.7 18.7-1.8-12.2-6.5-16.9-18.7-18.7 12.2-1.8 16.9-6.5 18.7-18.7Z" opacity=".72"/>
+    <path d="M108 496c1.5 10 5.3 13.8 15.3 15.3-10 1.5-13.8 5.3-15.3 15.3-1.5-10-5.3-13.8-15.3-15.3 10-1.5 13.8-5.3 15.3-15.3Z" opacity=".6"/>
+  </g>
+
+  <!-- Arcos y cinta de confeti -->
+  <path d="M-40 690C220 390 980 390 1240 690" fill="none" stroke="#63e6d5" stroke-opacity=".22" stroke-width="2.5"/>
+  <path d="M80 780C250 560 360 760 430 640s90-150 170-80" fill="none" stroke="#ff9bd2" stroke-opacity=".75" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1080 790c-70-150-180-20-152-128 16-63 74-86 106-50" fill="none" stroke="#63e6d5" stroke-opacity=".7" stroke-width="12" stroke-linecap="round"/>
+  <g opacity=".9">
+    <rect x="262" y="640" width="16" height="34" rx="3" fill="#ffd166" transform="rotate(-28 270 657)"/>
+    <rect x="868" y="580" width="14" height="30" rx="3" fill="#ff897d" transform="rotate(36 875 595)"/>
+    <rect x="942" y="706" width="11" height="24" rx="3" fill="#ffd166" transform="rotate(-18 947 718)"/>
+    <circle cx="358" cy="578" r="7" fill="#63e6d5"/>
+    <circle cx="838" cy="734" r="6" fill="#ff9bd2"/>
+    <circle cx="448" cy="746" r="5" fill="#ffd166"/>
+    <circle cx="756" cy="620" r="4" fill="#fff8e8"/>
+  </g>
+
+  <!-- Mesa y mantel -->
+  <ellipse cx="600" cy="1180" rx="620" ry="250" fill="#63e6d5" opacity=".06" filter="url(#blur)"/>
+  <rect x="96" y="1036" width="1008" height="104" rx="52" fill="url(#table)"/>
+  <rect x="96" y="1036" width="1008" height="14" rx="7" fill="#ffd166" opacity=".42"/>
+  <ellipse cx="326" cy="1092" rx="94" ry="15" fill="#fff8e8" opacity=".16"/>
+  <ellipse cx="600" cy="1100" rx="112" ry="17" fill="#fff8e8" opacity=".13"/>
+  <ellipse cx="876" cy="1092" rx="94" ry="15" fill="#fff8e8" opacity=".16"/>
+
+  <!-- Personas del centro (detrás) -->
+  <g>
+    <path d="M326 1500c12-192 68-318 160-346 116-26 190 104 218 346Z" fill="url(#aqua)"/>
+    <path d="M392 1260c24-72 68-108 106-108" fill="none" stroke="#b8fff4" stroke-opacity=".46" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="476" cy="1036" r="88" fill="#1a2e48"/>
+    <path d="M401 1004c19-59 113-76 149-20" fill="none" stroke="#ffd166" stroke-opacity=".38" stroke-width="6" stroke-linecap="round"/>
+    <path d="M572 1200c58-166 42-316 18-398" fill="none" stroke="#80e8de" stroke-width="58" stroke-linecap="round"/>
+    <circle cx="589" cy="782" r="31" fill="#d79d78"/>
+  </g>
+  <g>
+    <path d="M880 1500c-12-192-68-318-160-346-116-26-190 104-218 346Z" fill="url(#goldFabric)"/>
+    <path d="M810 1260c-24-72-68-108-106-108" fill="none" stroke="#fff0bb" stroke-opacity=".44" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="725" cy="1036" r="88" fill="#1a2e48"/>
+    <path d="M800 1004c-19-59-113-76-149-20" fill="none" stroke="#ffd166" stroke-opacity=".38" stroke-width="6" stroke-linecap="round"/>
+    <path d="M628 1200c-58-166-42-316-18-398" fill="none" stroke="#efc25f" stroke-width="58" stroke-linecap="round"/>
+    <circle cx="611" cy="782" r="31" fill="#e5b18b"/>
+  </g>
+
+  <!-- Copas interiores -->
+  <g filter="url(#lift)">
+    <use href="#coupe" transform="translate(602 690) rotate(-3)"/>
+    <use href="#coupe" transform="translate(598 690) rotate(3)"/>
+  </g>
+
+  <!-- Personas de los extremos (delante) -->
+  <g>
+    <path d="M40 1500c14-230 96-372 226-386 132-10 222 114 268 386Z" fill="url(#coral)"/>
+    <path d="M114 1300c36-108 108-148 166-150" fill="none" stroke="#ffc2b9" stroke-opacity=".42" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="270" cy="1004" r="94" fill="#172a43"/>
+    <circle cx="270" cy="892" r="40" fill="#172a43"/>
+    <path d="M193 958c33-62 117-76 167-26" fill="none" stroke="#ffd166" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/>
+    <path d="M420 1214c66-138 106-292 130-414" fill="none" stroke="#ff9f95" stroke-width="64" stroke-linecap="round"/>
+    <circle cx="545" cy="766" r="32" fill="#f1c39c"/>
+  </g>
+  <g>
+    <path d="M1160 1500c-14-230-96-372-226-386-132-10-222 114-268 386Z" fill="url(#skyBlue)"/>
+    <path d="M1086 1300c-36-108-108-148-166-150" fill="none" stroke="#d4e6ff" stroke-opacity=".4" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="930" cy="1004" r="94" fill="#172a43"/>
+    <circle cx="930" cy="892" r="40" fill="#172a43"/>
+    <path d="M1007 958c-33-62-117-76-167-26" fill="none" stroke="#ffd166" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/>
+    <path d="M780 1214c-66-138-106-292-130-414" fill="none" stroke="#93b8e6" stroke-width="64" stroke-linecap="round"/>
+    <circle cx="655" cy="766" r="32" fill="#dea881"/>
+  </g>
+
+  <!-- Copas exteriores: el brindis -->
+  <g filter="url(#lift)">
+    <use href="#coupe" transform="translate(548 676) rotate(-12)"/>
+    <use href="#coupe" transform="translate(652 676) rotate(12)"/>
+  </g>
+
+  <!-- Chispas del brindis -->
+  <g fill="none" stroke="#fff1bd" stroke-width="5" stroke-linecap="round">
+    <path d="M600 606V570M579 616l-22-22M621 616l22-22M560 640h-30M640 640h30"/>
+    <path d="M598 676l8-8M610 673l7-7" opacity=".8"/>
+  </g>
+  <g fill="#ffd166">
+    <circle cx="600" cy="552" r="6"/>
+    <circle cx="686" cy="636" r="4"/>
+    <circle cx="514" cy="636" r="4"/>
+  </g>
+
+  <!-- Textura y viñeta -->
+  <rect width="1200" height="1500" filter="url(#grain)" opacity=".075" style="mix-blend-mode:soft-light"/>
+  <rect y="1260" width="1200" height="240" fill="url(#bottomFade)"/>
+  <rect width="1200" height="1500" fill="none" stroke="#fff8e8" stroke-opacity=".06" stroke-width="28"/>
+</svg>

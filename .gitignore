@@ -1,0 +1,20 @@
+# Dependencias y artefactos de compilación
+node_modules/
+dist/
+.vite/
+
+# Caché local y archivos del sistema
+.npm-cache/
+.qa/
+*.local
+.DS_Store
+Thumbs.db
+
+# Variables de entorno (este proyecto no necesita ninguna)
+.env
+.env.*
+!.env.example
+
+# Registros
+*.log
+npm-debug.log*
