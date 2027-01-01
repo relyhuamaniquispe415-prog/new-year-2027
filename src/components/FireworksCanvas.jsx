@@ -62,7 +62,7 @@ function hexToRgb(hex) {
  * - `midnightSignal` dispara una secuencia dorada de varios segundos.
  * - Se pausa al ocultar la pestaña, limita el DPR y recicla partículas para
  *   mantener el trabajo por fotograma bajo control.
- * - Con `prefers-reduced-motion` se queda completamente quieto.
+ * - Con `prefers-reduced-motion` se muestra una versión más suave (menos partículas), pero los fuegos siguen visibles.
  */
 export function FireworksCanvas({ midnightSignal = 0 }) {
   const canvasRef = useRef(null);
@@ -83,6 +83,7 @@ export function FireworksCanvas({ midnightSignal = 0 }) {
     const particles = [];
     const flashes = [];
     let ambientTimer = 0;
+    let welcomeTimer = 0;
     let frameId = 0;
     let lastFrame = 0;
     let running = false;
@@ -107,14 +108,6 @@ export function FireworksCanvas({ midnightSignal = 0 }) {
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas, { passive: true });
-
-    if (reduceMotion) {
-      context.clearRect(0, 0, size.width, size.height);
-      controllerRef.current = null;
-      return () => {
-        window.removeEventListener('resize', resizeCanvas);
-      };
-    }
 
     const clearMidnightTimers = () => {
       midnightTimers.forEach((timer) => window.clearTimeout(timer));
@@ -152,7 +145,10 @@ export function FireworksCanvas({ midnightSignal = 0 }) {
         sparkChance = 0.28,
       } = {},
     ) => {
-      const amount = Math.max(12, Math.round(count * (compact ? 0.7 : 1)));
+      const amount = Math.max(
+        10,
+        Math.round(count * (compact ? 0.7 : 1) * (reduceMotion ? 0.42 : 1)),
+      );
       const baseAngle = randomBetween(0, TAU);
 
       for (let index = 0; index < amount; index += 1) {
@@ -498,15 +494,26 @@ export function FireworksCanvas({ midnightSignal = 0 }) {
     });
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
+    const handleLaunchRequest = () => launchBeat(0.95);
+    window.addEventListener('ano-nuevo:fireworks', handleLaunchRequest);
+
     controllerRef.current = { midnight: launchMidnight };
     const unsubscribeBeats = subscribeToBeats(({ strength }) =>
       launchBeat(strength),
     );
+    // Estallido de bienvenida: se ve aunque el navegador bloquee el autoplay o
+    // el enlace se abra desde WhatsApp/Instagram en el móvil. No espera a un
+    // gesto ni a que la música empiece.
+    welcomeTimer = window.setTimeout(() => {
+      if (!document.hidden) launchBeat(0.9);
+    }, 420);
     scheduleAmbient(randomBetween(1_700, 2_500));
 
     return () => {
       unsubscribeBeats();
       window.clearTimeout(ambientTimer);
+      window.clearTimeout(welcomeTimer);
+      window.removeEventListener('ano-nuevo:fireworks', handleLaunchRequest);
       clearMidnightTimers();
       if (frameId) window.cancelAnimationFrame(frameId);
       running = false;
@@ -526,10 +533,8 @@ export function FireworksCanvas({ midnightSignal = 0 }) {
   useEffect(() => {
     if (midnightSignal === lastMidnightRef.current) return;
     lastMidnightRef.current = midnightSignal;
-    if (!reduceMotion) {
-      controllerRef.current?.midnight();
-    }
-  }, [midnightSignal, reduceMotion]);
+    controllerRef.current?.midnight();
+  }, [midnightSignal]);
 
   return (
     <canvas

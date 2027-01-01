@@ -282,6 +282,16 @@ export default function App() {
                       Leer las dedicatorias
                       <Icon name="arrowDown" size={17} />
                     </a>
+                    <button
+                      className="button button--ghost"
+                      onClick={() =>
+                        window.dispatchEvent(new Event('ano-nuevo:fireworks'))
+                      }
+                      type="button"
+                    >
+                      <Icon name="sparkles" size={18} />
+                      Lanzar fuegos artificiales
+                    </button>
                   </motion.div>
                 </motion.div>
 

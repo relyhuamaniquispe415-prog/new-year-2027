@@ -220,7 +220,6 @@ export function SoundToggle({ playSignal = 0 }) {
    */
   const startBeatLoop = useCallback(() => {
     stopBeatLoop();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const analyser = analyserRef.current;
     const context = contextRef.current;
@@ -681,7 +680,7 @@ export function SoundToggle({ playSignal = 0 }) {
           </span>
           <span className="audio-unlock__copy">
             <strong>Activa la música</strong>
-            <span>Toca en cualquier lugar para escucharla</span>
+            <span>Toca en cualquier lugar para activar la música y los fuegos</span>
           </span>
         </button>
       )}
